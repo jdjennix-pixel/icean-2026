@@ -1,0 +1,856 @@
+ <!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICEAN 2026 | Emerging Advanced Nanomaterials</title>
+    <meta name="description" content="International Conference on Emerging Advanced Nanomaterials 2026">
+
+    <!-- Fonts: Poppins (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#050B24', // Deepest background
+                            900: '#0B1B4D', // Lighter gradient end
+                            800: '#12245A', // Cards
+                        },
+                        blue: {
+                            primary: '#2F7DFF', // Electric Blue
+                            light: '#4AC6FF',   // Cyan
+                        },
+                        gold: '#F6B73F',
+                        text: {
+                            main: '#FFFFFF',
+                            secondary: '#B6C3FF',
+                            muted: '#7E88B7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '16px',
+                        '2xl': '20px',
+                        '3xl': '24px',
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #050B24 0%, #0B1B4D 100%)',
+                        'card-gradient': 'linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)',
+                        'glow-radial': 'radial-gradient(circle, rgba(47,125,255,0.15) 0%, rgba(5,11,36,0) 70%)',
+                    },
+                    animation: {
+                        'marquee': 'marquee 30s linear infinite',
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base & Utilities */
+        body {
+            background-color: #050B24;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050B24; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #12245A; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2F7DFF; 
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+        
+        .glass-nav {
+            background: rgba(5, 11, 36, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(47, 125, 255, 0.3);
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(90deg, #2F7DFF 0%, #4AC6FF 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(47, 125, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #2F7DFF;
+            color: #2F7DFF;
+        }
+
+        /* Text Gradient */
+        .text-gradient {
+            background: linear-gradient(90deg, #FFFFFF 0%, #2F7DFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5">
+        <div class="container mx-auto px-6 max-w-[1200px] flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-primary to-blue-light flex items-center justify-center text-white shadow-lg shadow-blue-primary/20">
+                    <i class="fa-solid fa-atom text-xl"></i>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-heading font-bold text-xl tracking-tight">ICEAN <span class="text-blue-primary">2026</span></span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-text-secondary">
+                <a href="#home" class="text-white hover:text-blue-primary transition-colors">Home</a>
+                <a href="#about" class="hover:text-blue-primary transition-colors">About</a>
+                <a href="#programme" class="hover:text-blue-primary transition-colors">Programme</a>
+                <a href="#speakers" class="hover:text-blue-primary transition-colors">Speakers</a>
+                <a href="#registration" class="hover:text-blue-primary transition-colors">Registration</a>
+                <a href="#contact" class="hover:text-blue-primary transition-colors">Contact</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="#submit" class="btn-outline px-6 py-2.5 rounded-full text-sm font-semibold">Submit Abstract</a>
+                <a href="#registration" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold shadow-lg">Register Now</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden text-white text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-navy-950 border-b border-white/10 p-6 flex flex-col gap-4 shadow-2xl lg:hidden">
+            <a href="#home" class="text-white py-2">Home</a>
+            <a href="#about" class="text-text-secondary py-2">About</a>
+            <a href="#programme" class="text-text-secondary py-2">Programme</a>
+            <a href="#speakers" class="text-text-secondary py-2">Speakers</a>
+            <div class="flex flex-col gap-3 mt-2">
+                <a href="#registration" class="btn-primary text-center py-3 rounded-full">Register Now</a>
+                <a href="#submit" class="btn-outline text-center py-3 rounded-full">Submit Abstract</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen pt-32 pb-20 overflow-hidden bg-hero-gradient flex items-center">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0 w-full h-full z-0">
+            <img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?q=80&w=2025&auto=format&fit=crop" alt="Nanomaterials Background" class="w-full h-full object-cover opacity-50">
+            <!-- Gradient Overlay for Text Contrast -->
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950/30"></div>
+        </div>
+
+        <!-- Glow Effect Background -->
+        <div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-blue-primary/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-light/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+        <div class="container mx-auto px-6 max-w-[1200px] grid lg:grid-cols-12 gap-12 items-center relative z-10 pointer-events-none">
+            <!-- Left Content (Full width on mobile, 7 cols on desktop) -->
+            <div class="lg:col-span-8 animate-fade-up pointer-events-auto">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-navy-950/50 backdrop-blur-md border border-white/10 mb-6">
+                    <span class="text-blue-light text-xs font-bold tracking-widest uppercase">Global Scientific Conference • ICEAN 2026</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-heading font-bold leading-[1.1] mb-6 text-white drop-shadow-xl">
+                    International Conference on <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-primary to-blue-light">Nanomaterials</span>
+                </h1>
+                
+                <p class="text-lg text-text-secondary font-light mb-8 max-w-xl leading-relaxed drop-shadow-md">
+                    Shaping the Future with Advanced Nanomaterials. Join 500+ global experts to explore breakthroughs in nanotechnology, energy, and healthcare.
+                </p>
+
+                <!-- Info Row -->
+                <div class="flex flex-wrap gap-6 text-sm font-medium text-white mb-10">
+                    <div class="flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-950/40 backdrop-blur-md border border-white/5">
+                        <i class="fa-regular fa-calendar text-blue-primary"></i> 16–20 November 2026
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-950/40 backdrop-blur-md border border-white/5">
+                        <i class="fa-solid fa-location-dot text-blue-primary"></i> NEX – Newcastle, Australia
+                    </div>
+                </div>
+
+                <!-- Buttons & Timer -->
+                <div class="flex flex-col sm:flex-row gap-5 mb-12">
+                    <a href="#registration" class="btn-primary px-8 py-4 rounded-full font-bold text-center shadow-blue-primary/25 shadow-xl hover:scale-105 transition-transform">Register Now</a>
+                    <a href="#submit" class="btn-outline px-8 py-4 rounded-full font-bold text-center bg-navy-950/30 backdrop-blur-sm hover:scale-105 transition-transform">Submit Abstract</a>
+                </div>
+
+                <!-- Countdown Box -->
+                <div class="glass-panel p-6 rounded-3xl max-w-lg bg-navy-950/30">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs uppercase tracking-wider text-text-muted font-bold flex items-center gap-2">
+                            <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> Event Starts In
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-4 text-center divide-x divide-white/10">
+                        <div>
+                            <span id="days" class="block text-3xl font-heading font-bold text-white">00</span>
+                            <span class="text-[10px] uppercase text-text-muted tracking-wide">Days</span>
+                        </div>
+                        <div>
+                            <span id="hours" class="block text-3xl font-heading font-bold text-white">00</span>
+                            <span class="text-[10px] uppercase text-text-muted tracking-wide">Hours</span>
+                        </div>
+                        <div>
+                            <span id="mins" class="block text-3xl font-heading font-bold text-white">00</span>
+                            <span class="text-[10px] uppercase text-text-muted tracking-wide">Mins</span>
+                        </div>
+                        <div>
+                            <span id="secs" class="block text-3xl font-heading font-bold text-blue-light">00</span>
+                            <span class="text-[10px] uppercase text-text-muted tracking-wide">Secs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Visual (Empty for spacious design) -->
+            <div class="hidden lg:block lg:col-span-4 h-full pointer-events-none">
+            </div>
+        </div>
+
+        <!-- Bottom Marquee -->
+        <div class="absolute bottom-0 w-full bg-navy-900/50 border-t border-white/5 py-4 overflow-hidden z-20">
+            <div class="flex animate-marquee whitespace-nowrap">
+                <div class="flex items-center gap-8 px-4">
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Nanomaterials</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Energy</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Environment</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Healthcare</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Sensors</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Catalysis</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                </div>
+                 <!-- Duplicate for seamless loop -->
+                 <div class="flex items-center gap-8 px-4">
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Nanomaterials</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Energy</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Environment</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Healthcare</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Sensors</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                    <span class="text-text-muted font-heading font-bold text-lg uppercase tracking-widest opacity-50">Catalysis</span>
+                    <i class="fa-solid fa-plus text-blue-primary text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-6 max-w-[1200px]">
+            <!-- Removed -mt-32 so the cards sit naturally below the Hero and Marquee -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-20">
+                <!-- Card 1 -->
+                <div class="glass-panel rounded-3xl p-6 hover-lift cursor-pointer group bg-[#0B1B4D]">
+                    <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-blue-primary text-2xl mb-6 group-hover:bg-blue-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-2">Engaging Keynotes</h3>
+                    <p class="text-sm text-text-muted mb-4">Hear from Nobel Laureates and industry pioneers.</p>
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 text-white group-hover:border-blue-primary group-hover:text-blue-primary transition-colors">
+                        <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                    </span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel rounded-3xl p-6 hover-lift cursor-pointer group bg-[#0B1B4D]">
+                    <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-blue-primary text-2xl mb-6 group-hover:bg-blue-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-2">Cutting-edge Research</h3>
+                    <p class="text-sm text-text-muted mb-4">Explore new findings in nano-tech and biomaterials.</p>
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 text-white group-hover:border-blue-primary group-hover:text-blue-primary transition-colors">
+                        <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                    </span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel rounded-3xl p-6 hover-lift cursor-pointer group bg-[#0B1B4D]">
+                    <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-blue-primary text-2xl mb-6 group-hover:bg-blue-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-2">Themed Workshops</h3>
+                    <p class="text-sm text-text-muted mb-4">Deep dive sessions on specialized topics.</p>
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 text-white group-hover:border-blue-primary group-hover:text-blue-primary transition-colors">
+                        <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                    </span>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-panel rounded-3xl p-6 hover-lift cursor-pointer group bg-[#0B1B4D]">
+                    <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-blue-primary text-2xl mb-6 group-hover:bg-blue-primary group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-2">Networking</h3>
+                    <p class="text-sm text-text-muted mb-4">Connect with 500+ experts and delegates.</p>
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 text-white group-hover:border-blue-primary group-hover:text-blue-primary transition-colors">
+                        <i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-6 max-w-[1200px]">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left Text -->
+                <div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-12 h-[2px] bg-blue-primary"></span>
+                        <span class="text-blue-primary font-bold uppercase tracking-widest text-sm">About Us</span>
+                        <span class="w-12 h-[2px] bg-blue-primary"></span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-heading font-bold mb-6 leading-tight">
+                        Explore The Future of <br>Nanotech at ICEAN
+                    </h2>
+                    
+                    <div class="flex items-center gap-6 mb-8">
+                        <span class="text-6xl font-heading font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/10 outline-text">25K+</span>
+                        <p class="text-text-muted text-sm max-w-[280px]">
+                            We are dedicated to advancing the field of nanomaterials through global collaboration, innovation, and research excellence.
+                        </p>
+                    </div>
+
+                    <p class="text-text-secondary mb-8 leading-relaxed">
+                        Hosted by the Global Innovative Centre for Advanced Nanomaterials (GICAN) at the University of Newcastle, ICEAN 2026 is the premier gathering for researchers, scientists, and industry professionals.
+                    </p>
+
+                    <a href="#" class="btn-primary px-8 py-3 rounded-full inline-flex items-center gap-2 font-semibold">
+                        Explore More <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Right Image -->
+                <div class="relative">
+                    <div class="rounded-[30px] overflow-hidden border border-white/10 shadow-2xl relative z-10">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1000&auto=format&fit=crop" alt="Conference Crowd" class="w-full h-full object-cover">
+                        <!-- Overlay Badge -->
+                        <div class="absolute bottom-0 left-0 w-full bg-glass-nav p-6 backdrop-blur-xl border-t border-white/10">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-white font-bold">Networking Dinner</p>
+                                    <p class="text-xs text-text-muted">Day 2 - 19:00 PM</p>
+                                </div>
+                                <div class="flex -space-x-3">
+                                    <img class="w-10 h-10 rounded-full border-2 border-navy-900" src="https://i.pravatar.cc/100?img=1" alt="">
+                                    <img class="w-10 h-10 rounded-full border-2 border-navy-900" src="https://i.pravatar.cc/100?img=2" alt="">
+                                    <img class="w-10 h-10 rounded-full border-2 border-navy-900" src="https://i.pravatar.cc/100?img=3" alt="">
+                                    <div class="w-10 h-10 rounded-full border-2 border-navy-900 bg-blue-primary flex items-center justify-center text-xs font-bold">+500</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Back glow -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-primary/10 rounded-full blur-[80px] -z-10"></div>
+                </div>
+            </div>
+            
+            <!-- Sponsors Strip -->
+            <div class="mt-20 pt-10 border-t border-white/5">
+                <div class="flex flex-wrap justify-center lg:justify-between items-center gap-8 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                    <!-- Mock Logos -->
+                    <div class="text-2xl font-bold flex items-center gap-2"><i class="fa-brands fa-react text-4xl"></i> NanoTech</div>
+                    <div class="text-2xl font-bold flex items-center gap-2"><i class="fa-brands fa-google text-4xl"></i> SciLab</div>
+                    <div class="text-2xl font-bold flex items-center gap-2"><i class="fa-brands fa-aws text-4xl"></i> FutureMat</div>
+                    <div class="text-2xl font-bold flex items-center gap-2"><i class="fa-brands fa-atlassian text-4xl"></i> GICAN</div>
+                    <div class="text-2xl font-bold flex items-center gap-2"><i class="fa-brands fa-dropbox text-4xl"></i> UON</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule / Programme -->
+    <section id="programme" class="py-20 bg-navy-950 relative">
+        <div class="container mx-auto px-6 max-w-[1200px]">
+            <div class="text-center mb-12">
+                <span class="text-blue-primary font-bold uppercase tracking-widest text-sm mb-2 block">Conference Schedule</span>
+                <h2 class="text-4xl font-heading font-bold">Agenda For <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-primary to-white">ICEAN 2026</span></h2>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center gap-4 mb-12">
+                <button onclick="openTab('day1')" id="tab-day1" class="px-8 py-3 rounded-full bg-blue-primary text-white font-semibold shadow-lg transition-all">
+                    Day 01 <span class="block text-xs font-normal opacity-80">Nov 16, 2026</span>
+                </button>
+                <button onclick="openTab('day2')" id="tab-day2" class="px-8 py-3 rounded-full glass-panel text-text-muted hover:text-white font-semibold transition-all">
+                    Day 02 <span class="block text-xs font-normal opacity-80">Nov 17, 2026</span>
+                </button>
+                <button onclick="openTab('day3')" id="tab-day3" class="px-8 py-3 rounded-full glass-panel text-text-muted hover:text-white font-semibold transition-all">
+                    Day 03 <span class="block text-xs font-normal opacity-80">Nov 18, 2026</span>
+                </button>
+            </div>
+
+            <!-- Schedule Content -->
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- Item 1 -->
+                <div class="glass-panel rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 hover-lift">
+                    <div class="md:w-[25%] relative">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop" class="w-full h-40 object-cover rounded-xl" alt="Session">
+                        <span class="absolute top-3 left-3 bg-white/90 text-navy-950 text-xs font-bold px-2 py-1 rounded">09:00 AM</span>
+                    </div>
+                    <div class="md:w-[55%] text-center md:text-left">
+                        <div class="flex items-center justify-center md:justify-start gap-4 text-xs text-text-muted mb-3">
+                            <span><i class="fa-solid fa-location-dot text-blue-primary"></i> Grand Ballroom</span>
+                            <span><i class="fa-solid fa-user text-blue-primary"></i> Prof. Elena Rossi</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold mb-2">The Future of Carbon Nanostructures</h3>
+                        <p class="text-sm text-text-muted">Keynote address discussing the latest breakthroughs in graphene applications.</p>
+                    </div>
+                    <div class="md:w-[20%] text-center">
+                         <span class="block text-2xl font-bold mb-2 text-blue-primary">Free</span>
+                        <button class="btn-primary px-6 py-2 rounded-full text-sm font-bold w-full">Details</button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="glass-panel rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 hover-lift">
+                    <div class="md:w-[25%] relative">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=300&auto=format&fit=crop" class="w-full h-40 object-cover rounded-xl" alt="Session">
+                        <span class="absolute top-3 left-3 bg-white/90 text-navy-950 text-xs font-bold px-2 py-1 rounded">11:30 AM</span>
+                    </div>
+                    <div class="md:w-[55%] text-center md:text-left">
+                        <div class="flex items-center justify-center md:justify-start gap-4 text-xs text-text-muted mb-3">
+                            <span><i class="fa-solid fa-location-dot text-blue-primary"></i> Room 304</span>
+                            <span><i class="fa-solid fa-user text-blue-primary"></i> Dr. Alan Grant</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold mb-2">Biomedical Applications Workshop</h3>
+                        <p class="text-sm text-text-muted">Interactive session on drug delivery systems and nano-medicine.</p>
+                    </div>
+                    <div class="md:w-[20%] text-center">
+                        <div class="flex -space-x-2 justify-center mb-3">
+                            <img class="w-8 h-8 rounded-full border border-navy-900" src="https://i.pravatar.cc/100?img=4">
+                            <img class="w-8 h-8 rounded-full border border-navy-900" src="https://i.pravatar.cc/100?img=5">
+                            <img class="w-8 h-8 rounded-full border border-navy-900" src="https://i.pravatar.cc/100?img=6">
+                        </div>
+                        <button class="btn-outline px-6 py-2 rounded-full text-sm font-bold w-full">Join Waitlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Banner -->
+    <section class="h-[500px] relative flex items-center justify-center overflow-hidden group cursor-pointer">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-1000" alt="Video BG">
+            <div class="absolute inset-0 bg-navy-950/60"></div>
+        </div>
+        <div class="relative z-10 flex flex-col items-center">
+            <div class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+            </div>
+            <h2 class="text-3xl font-heading font-bold text-center">Watch 2025 Highlights</h2>
+        </div>
+    </section>
+
+    <!-- Speakers -->
+    <section id="speakers" class="py-20 relative">
+         <!-- Decorative Background Text -->
+        <div class="absolute top-20 left-0 w-full text-center select-none pointer-events-none overflow-hidden">
+            <span class="text-[150px] md:text-[200px] font-heading font-bold text-white/[0.02] leading-none">EXPERTS</span>
+        </div>
+
+        <div class="container mx-auto px-6 max-w-[1200px] relative z-10">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-blue-primary font-bold uppercase tracking-widest text-sm mb-2 block">Our Expert Speakers</span>
+                    <h2 class="text-4xl font-heading font-bold">Meet The <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-primary to-white">Visionaries</span></h2>
+                </div>
+                <a href="#" class="hidden md:inline-block text-sm font-bold hover:text-blue-primary transition-colors">View All Speakers <i class="fa-solid fa-arrow-right ml-2"></i></a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Speaker 1 -->
+                <div class="group relative rounded-3xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=500&auto=format&fit=crop" class="w-full h-[400px] object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-heading font-bold text-white mb-1">Prof. Elena Rossi</h4>
+                                <p class="text-blue-primary text-sm font-medium mb-3">Nobel Laureate</p>
+                                <p class="text-xs text-text-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300">Expert in Quantum Nanostructures.</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-blue-primary flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speaker 2 -->
+                <div class="group relative rounded-3xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=500&auto=format&fit=crop" class="w-full h-[400px] object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-heading font-bold text-white mb-1">Dr. Alan Grant</h4>
+                                <p class="text-blue-primary text-sm font-medium mb-3">NanoTech Dynamics</p>
+                                <p class="text-xs text-text-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300">Leader in industrial graphene.</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-blue-primary flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speaker 3 -->
+                <div class="group relative rounded-3xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=500&auto=format&fit=crop" class="w-full h-[400px] object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-heading font-bold text-white mb-1">Prof. Sarah Chen</h4>
+                                <p class="text-blue-primary text-sm font-medium mb-3">Biomaterials Head</p>
+                                <p class="text-xs text-text-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300">Soft nanomaterials research.</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-blue-primary flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speaker 4 -->
+                <div class="group relative rounded-3xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=500&auto=format&fit=crop" class="w-full h-[400px] object-cover grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <h4 class="text-xl font-heading font-bold text-white mb-1">Dr. Marcus Thorne</h4>
+                                <p class="text-blue-primary text-sm font-medium mb-3">Energy Inst.</p>
+                                <p class="text-xs text-text-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-300">Photovoltaics & Storage.</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-blue-primary flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="registration" class="py-20 bg-navy-900">
+        <div class="container mx-auto px-6 max-w-[1200px]">
+            <div class="text-center mb-16">
+                <span class="text-blue-primary font-bold uppercase tracking-widest text-sm mb-2 block">Event Tickets</span>
+                <h2 class="text-4xl font-heading font-bold">Choose Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-primary to-white">Pass</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-center">
+                <!-- Student -->
+                <div class="glass-panel p-8 rounded-3xl hover-lift">
+                    <h3 class="text-2xl font-heading font-bold mb-2">Student</h3>
+                    <p class="text-text-muted text-sm mb-6">For undergraduate & PhD students.</p>
+                    <div class="text-4xl font-bold text-white mb-6">900 <span class="text-lg font-normal text-text-muted">AUD</span></div>
+                    
+                    <ul class="space-y-4 mb-8 text-sm text-text-secondary">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> Access to all sessions</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> Conference materials</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> Coffee breaks & lunch</li>
+                    </ul>
+                    <button class="btn-outline w-full py-3 rounded-full font-bold">Buy Ticket</button>
+                </div>
+
+                <!-- Delegate (Highlighted) -->
+                <div class="bg-gradient-to-b from-blue-900/40 to-navy-950 border border-blue-primary/30 p-8 rounded-3xl hover-lift relative transform scale-105 shadow-2xl shadow-blue-900/20">
+                    <div class="absolute top-0 right-0 bg-blue-primary text-white text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-3xl">POPULAR</div>
+                    <h3 class="text-2xl font-heading font-bold mb-2">Delegate</h3>
+                    <p class="text-text-muted text-sm mb-6">Academic & Research Professionals.</p>
+                    <div class="text-5xl font-bold text-blue-light mb-6">1250 <span class="text-lg font-normal text-text-muted">AUD</span></div>
+                    
+                    <ul class="space-y-4 mb-8 text-sm text-white">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> All Student benefits</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> Gala Dinner Ticket</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> Publication in Proceedings</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> Networking App Access</li>
+                    </ul>
+                    <button class="btn-primary w-full py-3 rounded-full font-bold">Buy Ticket</button>
+                </div>
+
+                <!-- Industry -->
+                <div class="glass-panel p-8 rounded-3xl hover-lift">
+                    <h3 class="text-2xl font-heading font-bold mb-2">Industry</h3>
+                    <p class="text-text-muted text-sm mb-6">Corporate & Business Leaders.</p>
+                    <div class="text-4xl font-bold text-white mb-6">1500 <span class="text-lg font-normal text-text-muted">AUD</span></div>
+                    
+                    <ul class="space-y-4 mb-8 text-sm text-text-secondary">
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> Full VIP Access</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> B2B Networking Session</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-check text-blue-primary mt-1"></i> Exhibition Booth Discount</li>
+                    </ul>
+                    <button class="btn-outline w-full py-3 rounded-full font-bold">Buy Ticket</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="py-20 relative overflow-hidden">
+         <div class="absolute inset-0 bg-blue-primary/5"></div>
+         <div class="container mx-auto px-6 max-w-[1200px] relative z-10">
+             <div class="glass-panel rounded-[40px] p-12 md:p-20 text-center relative overflow-hidden group">
+                 <!-- Background Image -->
+                 <div class="absolute inset-0 -z-10">
+                     <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-1000">
+                     <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 to-navy-950/60"></div>
+                 </div>
+
+                 <h2 class="text-3xl md:text-5xl font-heading font-bold mb-6 leading-tight">Don't Miss The Future of <br>Nanotechnology</h2>
+                 <p class="text-text-secondary max-w-2xl mx-auto mb-10">Join us for 5 days of inspiration, learning, and networking at the beautiful NEX Newcastle.</p>
+                 
+                 <a href="#registration" class="btn-primary px-10 py-4 rounded-full font-bold text-lg inline-block shadow-lg shadow-blue-primary/40">Secure Your Spot</a>
+
+                 <!-- Decorative Circles -->
+                 <div class="absolute top-10 right-10 w-20 h-20 rounded-full border-4 border-white/5 animate-[spin_10s_linear_infinite]"></div>
+                 <div class="absolute bottom-10 left-10 w-32 h-32 rounded-full border-4 border-white/5 animate-[spin_15s_linear_infinite]"></div>
+             </div>
+         </div>
+    </section>
+
+    <!-- Venue & Map -->
+    <section id="venue" class="py-20">
+        <div class="container mx-auto px-6 max-w-[1200px]">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Venue Image -->
+                <div class="relative rounded-3xl overflow-hidden h-[400px] lg:h-auto group">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="NEX Venue">
+                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 to-transparent p-8 flex flex-col justify-end">
+                        <h3 class="text-2xl font-bold mb-2">NEX Newcastle</h3>
+                        <p class="text-text-secondary">State-of-the-art exhibition & convention centre.</p>
+                    </div>
+                </div>
+
+                <!-- Info & Map -->
+                <div class="flex flex-col gap-6">
+                    <div class="glass-panel p-8 rounded-3xl flex-1">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-full bg-blue-primary/20 flex items-center justify-center text-blue-primary"><i class="fa-solid fa-map-pin"></i></span>
+                            Venue Location
+                        </h3>
+                        <div class="space-y-4 text-text-secondary mb-8">
+                            <p class="font-semibold text-white">Address:</p>
+                            <p>309 King St, Newcastle West NSW 2302, Australia</p>
+                            <p class="font-semibold text-white mt-4">Contact:</p>
+                            <p>+61 2 4921 5000 | info@icean2026.org</p>
+                        </div>
+                        <a href="#" class="text-blue-primary font-bold text-sm hover:underline">Get Directions <i class="fa-solid fa-arrow-right ml-1"></i></a>
+                    </div>
+
+                    <div class="h-[250px] rounded-3xl overflow-hidden grayscale hover:grayscale-0 transition-all">
+                        <!-- Mock Map Image -->
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Map">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-white/10 pt-20 pb-8">
+        <div class="container mx-auto px-6 max-w-[1200px]">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div class="md:col-span-1">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded bg-gradient-to-br from-blue-primary to-blue-light flex items-center justify-center text-white">
+                            <i class="fa-solid fa-atom text-sm"></i>
+                        </div>
+                        <span class="font-heading font-bold text-lg">ICEAN 2026</span>
+                    </a>
+                    <p class="text-text-muted text-sm mb-6">
+                        The global platform for innovation, research, and collaboration in nanotechnology.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-text-secondary hover:bg-blue-primary hover:text-white transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-text-secondary hover:bg-blue-primary hover:text-white transition-all"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-text-secondary hover:bg-blue-primary hover:text-white transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="font-bold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-text-muted">
+                        <li><a href="#about" class="hover:text-blue-primary transition-colors">About Us</a></li>
+                        <li><a href="#speakers" class="hover:text-blue-primary transition-colors">Our Speakers</a></li>
+                        <li><a href="#programme" class="hover:text-blue-primary transition-colors">Schedule</a></li>
+                        <li><a href="#contact" class="hover:text-blue-primary transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="font-bold text-white mb-6">Venue</h4>
+                    <ul class="space-y-3 text-sm text-text-muted">
+                        <li>NEX Newcastle</li>
+                        <li>309 King St, Newcastle West</li>
+                        <li>NSW 2302, Australia</li>
+                        <li class="text-blue-primary mt-2">View on Map</li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="font-bold text-white mb-6">Newsletter</h4>
+                    <p class="text-text-muted text-sm mb-4">Subscribe for the latest updates.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email address" class="bg-white/5 border border-white/10 rounded-l-lg px-4 py-2 text-white w-full text-sm focus:outline-none focus:border-blue-primary">
+                        <button class="bg-blue-primary px-4 py-2 rounded-r-lg hover:bg-blue-600 transition-colors"><i class="fa-solid fa-paper-plane text-white"></i></button>
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs text-text-muted">
+                        <input type="checkbox" class="rounded bg-white/10 border-white/20">
+                        <span>I agree to the Privacy Policy</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-text-muted text-sm">© 2026 ICEAN. All rights reserved. Designed for the future.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Countdown Logic
+        const targetDate = new Date("Nov 16, 2026 09:00:00").getTime();
+        
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            if (distance < 0) return;
+
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("mins").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("secs").innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }, 1000);
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-3');
+                navbar.classList.remove('py-5');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-3');
+                navbar.classList.add('py-5');
+            }
+        });
+
+        // Tabs
+        function openTab(tabName) {
+            ['day1', 'day2', 'day3'].forEach(day => {
+                const btn = document.getElementById('tab-' + day);
+                if(day === tabName) {
+                    btn.classList.remove('glass-panel', 'text-text-muted');
+                    btn.classList.add('bg-blue-primary', 'text-white');
+                } else {
+                    btn.classList.add('glass-panel', 'text-text-muted');
+                    btn.classList.remove('bg-blue-primary', 'text-white');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
